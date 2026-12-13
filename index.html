@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title> Isabella Domiciano Gonçavels</title>
+<meta name="claude:search" content="Uma cartinha de amor interativa em português. Um envelope de correio aéreo se abre com um toque e a carta aparece escrita aos poucos, com corações ao final.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fundo:#b388eb;--tinta:#3b1466;--papel:#fbf7ff;--env:#e6d3ff;--verm:#d10f3c;--rosa:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fundo:#35125e;--tinta:#f3e8ff;--papel:#4b1f80;--env:#5c2b96;--rosa:#ffffff}}
+:root[data-theme="dark"]{color-scheme:dark;--fundo:#35125e;--tinta:#f3e8ff;--papel:#4b1f80;--env:#5c2b96;--rosa:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;min-height:90vh;display:grid;place-items:center;padding:24px 16px;background:var(--fundo);color:var(--tinta);font-family:Caveat,"Comic Sans MS",cursive;overflow-x:hidden}
+.borda{position:relative;z-index:1;border:5px solid #7b2cbf;padding:34px;border-radius:18px;background-color:var(--rosa);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%23d10f3c' d='M12 20C2 13 3 5 8 5c2 0 3.5 1.5 4 3 .5-1.5 2-3 4-3 5 0 6 8-4 15z'/%3E%3C/svg%3E");background-size:34px 34px;background-position:center;background-repeat:round;box-shadow:0 18px 40px #0004}
+.enfeite{position:fixed;font-size:2.6rem;pointer-events:none;animation:flutua 3s ease-in-out infinite alternate}
+@keyframes flutua{to{transform:translateY(-16px) rotate(12deg)}}
+#envelope{width:min(480px,92vw);cursor:pointer;font:inherit;color:inherit}
+#envelope .dentro{display:grid;place-items:center;gap:8px;aspect-ratio:4/3;background:var(--env);font-size:2.5rem;font-weight:700;text-align:center;line-height:1.1}
+#envelope .selo{font-size:6rem;color:var(--verm);animation:bate 1.4s infinite}
+@keyframes bate{15%{transform:scale(1.2)}30%{transform:scale(1)}}
+#carta{display:none;width:min(760px,100%)}
+#carta.borda{padding:26px}
+#carta .dentro{background:var(--papel);padding:24px 18px;font-size:2rem;font-weight:700;line-height:1.35;overflow-wrap:break-word}
+#texto{white-space:pre-wrap;margin:0}
+.coracao{z-index:2;position:fixed;bottom:-40px;color:var(--verm);pointer-events:none;animation:sobe 4s ease-in both}
+@keyframes sobe{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+button:focus-visible{outline:3px solid var(--verm);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#envelope .selo,.enfeite{animation:none}.coracao{display:none}}
+</style>
+</head>
+<body>
+<button id="envelope" class="borda">
+  <span class="dentro"><span class="selo">♥</span><span>Toque para abrir</span></span>
+</button>
+<article id="carta" class="borda"><div class="dentro"><p id="texto" aria-live="off"></p></div></article>
+<script>
+const PARA = "meu amor";
+const DE = "quem te ama";
+const MENSAGEM = `Oi, ${PARA},
+
+Eu queria te dizer que apesar de todas as coisas eu te amo mais a cada dia que passa, apesar de todos os conflitos,
+Eu te escolhi te amar desse jeito e foi o melhor risco que eu aceitei para minha vida.
+Vc me pediu para nunca desistir da gente e eu nunca vou fazer isso, pq falo sério quando digo que te amo
+Se eu pudesse escolher vc dnv, por mais mil vezes, eu continuaria te escolhendo as mil vezes, e escolho vc todos os dias.
+Vc é a pessoa com quem eu quero estar o restante da minha vida, vc foi a pessoa que eu escolhi para isso e quero
+Que voce me escolha também, pq vc faz tudo ficar melhor ao seu lado e eu amo estar ao seu lado.
+
+
+Com todo o meu carinho,
+${DE} ♥`;
+
+const envelope = document.getElementById('envelope');
+const carta = document.getElementById('carta');
+const texto = document.getElementById('texto');
+
+function coracoes(){
+  for(let i=0;i<30;i++){
+    const c=document.createElement('span');
+    c.className='coracao';
+    c.textContent=['💜','💖','❤️','🌸'][i%4];
+    c.style.left=Math.random()*95+'vw';
+    c.style.fontSize=16+Math.random()*28+'px';
+    c.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6500);
+  }
+}
+
+['💜','🌸','🦋','✨','🌷','💐','💜','🦋','✨','🌸'].forEach((e,i)=>{
+  const s=document.createElement('span');
+  s.className='enfeite';
+  s.textContent=e;
+  s.setAttribute('aria-hidden','true');
+  s.style[i<5?'left':'right']='2vw';
+  s.style.top=4+(i%5)*21+'%';
+  s.style.animationDelay=-i*0.4+'s';
+  document.body.appendChild(s);
+});
+
+envelope.addEventListener('click',()=>{
+  envelope.style.display='none';
+  carta.style.display='block';
+  texto.textContent=MENSAGEM;
+  coracoes();
+});
+</script>
+</body>
+</html>
